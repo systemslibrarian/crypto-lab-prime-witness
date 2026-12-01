@@ -17,7 +17,7 @@ Built to the [Crypto Lab master standard](https://github.com/systemslibrarian/cr
 3. **Defeat fixed bases:** the published 4-, 12-, and 13-base pseudoprimes, their multiplied-back factors, and a fresh recorded sample of random bases.
 4. **Prime density:** 16–2048-bit candidates, counts and timings, a per-run histogram, and the labelled prime-number-theorem estimate.
 5. **Liar census:** exact counts for odd composites through a selectable cap of 2,001; larger individual presets include 8,911.
-6. **1024-bit generation:** five rounds from FIPS 186-5 Table B.1 (the 2^-112 random-generation target), with the limits of that statement on screen.
+6. **1024-bit generation:** five rounds from FIPS 186-5 Table B.1. Under the standard’s generation model, the 2^-112 target bounds the probability that a candidate is composite given that it passed the rounds. The browser exercise uses only the sieve-and-test shape.
 7. **Prove a small prime:** generate an editable recursive Lucas–Pratt certificate for p ≤ 1,000,000 and check it independently. The verifier proves every factor of p−1 recursively and checks the full-order modular witness; corrupting the factor tree or witness makes verification fail. This toy range uses trial division during generation. It is separate from the 1024-bit probable-prime generator and does not certify that generator's output.
 
 ## When to Use It

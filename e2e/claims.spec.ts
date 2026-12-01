@@ -58,3 +58,48 @@ test('direct primality decisions do not display an uncomputed square chain', asy
     await expect(out.getByRole('button', {name:'Next square'})).toHaveCount(0);
   }
 });
+
+test('preset changes retire proof and square controls keep keyboard focus', async ({ page }) => {
+  await boot(page);
+  await page.locator('#preset-prime').click();
+  const next = page.locator('#next');
+  const back = page.locator('#back');
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(next).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect(back).toBeFocused();
+  await expect(page.locator('[data-verdict=chain]')).toContainText('PROVEN PRIME');
+  await page.keyboard.press('Enter');
+  await expect(back).toBeFocused();
+  await expect(page.locator('[data-chain-value]')).toHaveCount(3);
+  await next.click();
+  await page.locator('#n').fill('561');
+  await expect(page.locator('[data-verdict=chain]')).toHaveCount(0);
+  await expect(page.locator('#chain-out')).toContainText('Retired: inputs changed');
+});
+
+test('an exact small-number check prevails over the generator’s probable result', async ({ page }) => {
+  await page.addInitScript(() => {
+    // Supply a deliberately inconsistent worker result to exercise the display guard.
+    class CandidateWorker {
+      onmessage: ((event: {data: {result: unknown[]}}) => void) | null = null;
+      postMessage() {
+        queueMicrotask(() => this.onmessage?.({data: {result: [
+          {n: 65535n, tries: 1, sieved: 0, roundsRun: 40, bases: [2n], ms: 1},
+        ]}}));
+      }
+      terminate() {}
+    }
+    Object.defineProperty(window, 'Worker', {value: CandidateWorker});
+  });
+  await boot(page);
+  await page.getByRole('tab', {name: /Prime density/}).click();
+  await page.getByRole('button', {name: 'Generate and measure'}).click();
+  const result = page.locator('[data-verdict=generation]');
+  await expect(result).toHaveClass(/alarm/);
+  await expect(result).toContainText('COMPOSITE — independent trial division');
+  await expect(result).toContainText('65535');
+  await expect(result).not.toContainText('PROBABLY PRIME');
+});

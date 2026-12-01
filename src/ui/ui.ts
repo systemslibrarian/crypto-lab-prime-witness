@@ -20,5 +20,6 @@ export function retirement(panel:HTMLElement,out:HTMLElement,cancel:()=>void=()=
  const controls=[...panel.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>('input,select,textarea')];const previous=new Map(controls.map(c=>[c,c.value]));
  const retire=()=>{cancel();if(out.textContent?.trim())out.innerHTML=verdict('warn','Retired: inputs changed','Run the experiment again with these inputs.');};
  for(const c of controls)c.addEventListener('input',()=>{if(previous.get(c)===c.value)return;previous.set(c,c.value);retire();});
- return retire;
+ // A preset or explicit run can commit current field values without firing input events.
+ return () => { for (const c of controls) previous.set(c, c.value); };
 }
