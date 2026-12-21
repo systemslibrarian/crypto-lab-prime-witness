@@ -87,3 +87,14 @@ The Crypto Lab catalog integration records this lab’s concept, level, source e
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Primality-test reference.** Michael O Rabin. Probabilistic algorithm for testing primality. Journal of Number Theory, 1980, pp. 128-138. [doi:10.1016/0022-314x(80)90084-0](https://doi.org/10.1016/0022-314x(80)90084-0). Rabin’s original journal paper on probabilistic primality testing.
+- **Prime-generation guidance.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). The signature standard already cited by the lab for its prime-generation discussion.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

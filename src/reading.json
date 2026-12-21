@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1016/0022-314x(80)90084-0",
+    "citation": "Michael O Rabin. Probabilistic algorithm for testing primality. Journal of Number Theory, 1980, pp. 128-138.",
+    "catalogId": "CL18607",
+    "checkedUtc": "2026-12-21",
+    "label": "Primality-test reference",
+    "note": "Rabin’s original journal paper on probabilistic primality testing."
+  },
+  {
+    "doi": "10.6028/NIST.FIPS.186-5",
+    "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, 2023.",
+    "catalogId": "CL11487",
+    "checkedUtc": "2026-12-21",
+    "label": "Prime-generation guidance",
+    "note": "The signature standard already cited by the lab for its prime-generation discussion."
+  }
+]
