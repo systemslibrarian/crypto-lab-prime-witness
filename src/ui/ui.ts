@@ -10,11 +10,59 @@ export function integer(id:string,min:number,max:number):number{const x=decimal(
 export function setError(out:HTMLElement,error:unknown):void{out.innerHTML=verdict('warn','Input refused',error instanceof Error?error.message:String(error));}
 export function histogram(values:number[],label:string):string{if(!values.length)return '';const max=Math.max(...values,1);const h=220;return '<svg class="chart" viewBox="0 0 600 250" role="img" aria-label="'+escape(label)+'"><title>'+escape(label)+'</title>'+values.map((v,i)=>'<rect x="'+(30+i*550/values.length)+'" y="'+(h-v/max*170)+'" width="'+Math.max(2,550/values.length-4)+'" height="'+(v/max*170)+'"/><text x="'+(30+i*550/values.length)+'" y="240">'+(i+1)+'</text>').join('')+'<text x="10" y="18">'+max+'</text></svg>';}
 export type Exhibit = {id:string;label:string;render:(panel:HTMLElement)=>void};
-export function mount(title:string,subtitle:string,intro:string,why:string,exhibits:Exhibit[],related:[string,string][]):void{
- const app=el('#app');app.innerHTML='<div class="cl-hero"><div class="cl-hero-main"><div class="eyebrow">CRYPTO LAB / INTERACTIVE EXPLORATION</div><h1 class="cl-hero-title">'+escape(title)+'</h1><p class="cl-hero-sub">'+escape(subtitle)+'</p><p class="cl-hero-desc">'+escape(intro)+'</p></div><div class="cl-hero-why" role="group" aria-label="Why it matters"><span class="cl-hero-why-label">WHY IT MATTERS</span><p class="cl-hero-why-text">'+escape(why)+'</p></div></div><nav class="tabs" role="tablist" aria-label="Experiments">'+exhibits.map((x,i)=>'<button id="tab-'+x.id+'" role="tab" aria-controls="panel" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-tab="'+x.id+'">'+(i+1)+'. '+escape(x.label)+'</button>').join('')+'</nav><section class="panel" id="panel" role="tabpanel" tabindex="0"></section><div class="related"><p><strong>Teaching scope.</strong> Real computations in your browser. Not production cryptography. JavaScript BigInt is not constant-time. Nothing secret is persisted.</p><p>Related demos: '+related.map(([name,slug])=>'<a href="https://systemslibrarian.github.io/crypto-lab-'+slug+'/">'+escape(name)+'</a>').join(' · ')+'</p></div>';
- let current='';const activate=(id:string)=>{if(id===current)return;window.dispatchEvent(new Event('lab-retire'));current=id;for(const b of app.querySelectorAll<HTMLButtonElement>('[data-tab]')){b.setAttribute('aria-selected',String(b.dataset.tab===id));b.tabIndex=b.dataset.tab===id?0:-1;}const panel=el('#panel');panel.setAttribute('aria-labelledby','tab-'+id);panel.innerHTML='';exhibits.find(x=>x.id===id)!.render(panel);};
- for(const b of app.querySelectorAll<HTMLButtonElement>('[data-tab]')){b.addEventListener('click',()=>activate(b.dataset.tab!));b.addEventListener('keydown',e=>{const index=exhibits.findIndex(x=>x.id===current);let next=index;if(e.key==='ArrowRight')next=(index+1)%exhibits.length;else if(e.key==='ArrowLeft')next=(index+exhibits.length-1)%exhibits.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=exhibits.length-1;else return;e.preventDefault();activate(exhibits[next].id);el('#tab-'+exhibits[next].id).focus();});}
- activate(exhibits[0].id);
+/** Draw the page. The exhibits share one panel, and the Challenge is the last tab with a panel of its own. */
+export function mount(title:string,subtitle:string,intro:string,why:string,exhibits:Exhibit[],related:[string,string][],mountChallenge:(host:HTMLElement)=>void):void{
+ const app=el('#app');app.innerHTML='<div class="cl-hero"><div class="cl-hero-main"><div class="eyebrow">CRYPTO LAB / INTERACTIVE EXPLORATION</div><h1 class="cl-hero-title">'+escape(title)+'</h1><p class="cl-hero-sub">'+escape(subtitle)+'</p><p class="cl-hero-desc">'+escape(intro)+'</p></div><div class="cl-hero-why" role="group" aria-label="Why it matters"><span class="cl-hero-why-label">WHY IT MATTERS</span><p class="cl-hero-why-text">'+escape(why)+'</p></div></div><aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside><nav class="tabs" role="tablist" aria-label="Experiments">'+exhibits.map((x,i)=>'<button id="tab-'+x.id+'" role="tab" aria-controls="panel" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-tab="'+x.id+'">'+(i+1)+'. '+escape(x.label)+'</button>').join('')+'<button id="tab-challenge" role="tab" aria-controls="panel-challenge" aria-selected="false" tabindex="-1" data-tab="challenge">Challenge</button></nav><section class="panel" id="panel" role="tabpanel" tabindex="0"></section><section class="challenge-shell" id="panel-challenge" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden><div id="challenge"></div></section><div class="related"><p><strong>Teaching scope.</strong> Real computations in your browser. Not production cryptography. JavaScript BigInt is not constant-time. Nothing secret is persisted.</p><p>Related demos: '+related.map(([name,slug])=>'<a href="https://systemslibrarian.github.io/crypto-lab-'+slug+'/">'+escape(name)+'</a>').join(' · ')+'</p></div>';
+ const ids=[...exhibits.map(x=>x.id),'challenge'];
+ const tabs=[...app.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+ const panel=el('#panel'),challengePanel=el('#panel-challenge'),challenge=el('#challenge');
+ let current='';let challengeMounted=false;
+ const activate=(id:string)=>{
+  if(id===current)return;
+  window.dispatchEvent(new Event('lab-retire'));
+  current=id;
+  for(const b of tabs){b.setAttribute('aria-selected',String(b.dataset.tab===id));b.tabIndex=b.dataset.tab===id?0:-1;}
+  panel.hidden=id==='challenge';
+  challengePanel.hidden=id!=='challenge';
+  panel.innerHTML='';
+  if(id==='challenge'){
+   // Mounted once and then only shown or hidden, so a student's program survives a change of tab.
+   if(!challengeMounted){challengeMounted=true;mountChallenge(challenge);}
+   return;
+  }
+  panel.setAttribute('aria-labelledby','tab-'+id);
+  exhibits.find(x=>x.id===id)!.render(panel);
+ };
+ // Links with these names open the Challenge. Earlier links in the Crypto Lab catalog used the last two.
+ const setAddress=(hash:string)=>history.replaceState(null,'',location.pathname+location.search+hash);
+ const sharedProgram=()=>location.hash.startsWith('#share=');
+ const addressOpensChallenge=()=>sharedProgram()||['#challenge','#student-adversary','#attack-challenge'].includes(location.hash);
+ const followAddress=():boolean=>{
+  if(!addressOpensChallenge())return false;
+  activate('challenge');
+  if(!sharedProgram())setAddress('#challenge');
+  challenge.scrollIntoView({block:'start'});
+  return true;
+ };
+ const choose=(id:string)=>{
+  activate(id);
+  if(id==='challenge'){if(!addressOpensChallenge())setAddress('#challenge');}
+  else if(addressOpensChallenge())setAddress('');
+ };
+ for(const b of tabs){
+  b.addEventListener('click',()=>choose(b.dataset.tab!));
+  b.addEventListener('keydown',e=>{
+   const index=ids.indexOf(current);let next=index;
+   if(e.key==='ArrowRight')next=(index+1)%ids.length;
+   else if(e.key==='ArrowLeft')next=(index+ids.length-1)%ids.length;
+   else if(e.key==='Home')next=0;
+   else if(e.key==='End')next=ids.length-1;
+   else return;
+   e.preventDefault();choose(ids[next]);el('#tab-'+ids[next]).focus();
+  });
+ }
+ if(!followAddress())activate(exhibits[0].id);
+ window.addEventListener('hashchange',followAddress);
 }
 export function retirement(panel:HTMLElement,out:HTMLElement,cancel:()=>void=()=>{}):()=>void {
  const controls=[...panel.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>('input,select,textarea')];const previous=new Map(controls.map(c=>[c,c.value]));

@@ -4,7 +4,7 @@ Fermat · Miller–Rabin · Carmichael numbers
 
 ## What It Is
 
-Prime Witness is an interactive, browser-only study of probabilistic primality testing. Its BigInt arithmetic is real: follow Miller–Rabin's square chain, extract and independently check a factor, count all lying bases in small examples, and defeat fixed-base testing with published composites.
+Prime Witness is an interactive, browser-only study of probabilistic primality testing. Its BigInt arithmetic is real: follow Miller–Rabin's square chain, extract and independently check a factor, count all lying bases in small examples, and defeat fixed-base testing with published composites. In the last tab, the **Challenge**, students write a Python program that builds such a composite itself, and measure how often the test accepts it.
 
 This is not production cryptography. Miller–Rabin passing a random sample means **probably prime**, not a certificate. Deterministic tests can prove primality; the introductory wording in `brief.md` is corrected accordingly. The generator follows the sieve-plus-Miller–Rabin testing shape, not the complete FIPS RSA prime-generation procedure.
 
@@ -19,6 +19,7 @@ Built to the [Crypto Lab master standard](https://github.com/systemslibrarian/cr
 5. **Liar census:** exact counts for odd composites through a selectable cap of 2,001; larger individual presets include 8,911.
 6. **1024-bit generation:** five rounds from FIPS 186-5 Table B.1. Under the standard’s generation model, the 2^-112 target bounds the probability that a candidate is composite given that it passed the rounds. The browser exercise uses only the sieve-and-test shape.
 7. **Prove a small prime:** generate an editable recursive Lucas–Pratt certificate for p ≤ 1,000,000 and check it independently. The verifier proves every factor of p−1 recursively and checks the full-order modular witness; corrupting the factor tree or witness makes verification fail. This toy range uses trial division during generation. It is separate from the 1024-bit probable-prime generator and does not certify that generator's output.
+8. **Challenge:** write a Python program that receives three bases and a size, and returns a composite number of that size that passes all three bases.
 
 ## When to Use It
 
@@ -27,6 +28,50 @@ Use this to teach what a probable-prime test establishes, why randomness in base
 ## Live Demo
 
 Target: [Prime Witness](https://systemslibrarian.github.io/crypto-lab-prime-witness/). The Actions workflow publishes only after correctness, browser claims, accessibility, and mutation gates pass.
+
+## Challenge: Fool a Fixed List of Bases in Python
+
+The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-prime-witness/#challenge) lets
+students write and run Python in the page. It has one exercise at intermediate level: build a
+composite number that this lab's Miller–Rabin test accepts for three bases that are known in advance.
+
+- **What the program receives:** `oracle.info()` returns three different bases from the first
+  thirteen primes (2 to 41), and a size from 50 to 61 bits. Both are drawn again for every game. The
+  program may read them up to 8 times in one game.
+- **What it must return:** one number as bytes, with the largest part first, for example
+  `n.to_bytes(8, "big")`.
+
+A game is won only when all of these are true:
+
+1. The number has exactly the size that the game asked for.
+2. None of the three listed bases is a witness, so the test accepts the number.
+3. One of up to 40 fresh random bases is a witness. This proves that the number is composite. The
+   test with random bases is also the better version: it refuses the same number, because its bases
+   are picked after the number.
+
+| Program | Predicted result |
+| --- | --- |
+| The starter returns the smallest odd number of the right size | wins no game: a listed base is a witness |
+| The worked solution searches products p × (2p − 1) of two primes | wins every game |
+| The same search over ordinary odd numbers | wins no game: the number that it finds is a prime |
+
+For a product p × (2p − 1), between 1/6 and 1/4 of all bases are not witnesses. About 1 product in 94
+therefore passes three bases, and the search usually needs well under a second. Copying a published
+number does not help much. The smallest composites that pass the first prime bases (OEIS A014233)
+have up to 49 bits or at least 62 bits, so none of them has the right size.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An
+exception, a wrong return type or a timeout stops the run as an error and is never counted as a
+win. The result is about this lab's test with three listed bases, not about a real library.
+
+The answer is judged by the same functions that the exhibits use, `millerRabin` and `probablePrime`
+in `src/primality/millerRabin.ts`. The rules of the game are in `src/challenge/fixed-bases.ts`.
+Python runs in the browser with Pyodide, which is served from this site and is loaded only after
+the first run.
+
+**Python kit.** The panel links to `prime-witness-python-kit.zip`, which plays the same game on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -63,14 +108,27 @@ The source overlap review found generation/verifier uses of Miller–Rabin rathe
 ## Build & Verify
 
 ```sh
-npm test
-npm run build
+npm test                          # unit tests and the Python kit tests
+npm run build                     # reading list check, type check and production build
 npx playwright install chromium
-npm run test:e2e
-npm run test:mutations
+npm run test:e2e                  # browser and accessibility tests on that build
+npm run test:mutations            # the lab's own deliberate mistakes
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
-Initial local correctness run: **34 tests passed**, including independent small-number enumeration, published pseudoprimes, exact liar counts, large Mersenne-prime and RFC 3526 fixtures, and module-boundary checks. No coverage percentage is claimed. `e2e/claims.spec.ts` independently rederives displayed values; `e2e/gate.ts` checks structure only and runs the fleet's composite-aware contrast and non-text checks. Seven scripted mutations require a passing baseline, changed built bytes, a named failure, immediate restoration, and a passing restored test.
+- **59 unit tests**, 11 of them for the Challenge.
+- **13 tests for the Python kit**, which has its own separate Python version of the game.
+- **28 browser tests**. They run real Python in the page, and they check the Challenge tab after a
+  finished run and after an error for accessibility problems.
+- **33 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes
+  the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/fixed-bases.json` holds the numbers that the page and the kit must both judge in
+the same way. They are published test vectors, and products computed with gmpy2 and checked with the
+OpenSSL command line, not with this lab's code.
+
+The unit tests include independent small-number enumeration, published pseudoprimes, exact liar counts, large Mersenne-prime and RFC 3526 fixtures, and module-boundary checks. No coverage percentage is claimed. `e2e/claims.spec.ts` independently rederives displayed values; `e2e/gate.ts` checks structure only and runs the fleet's composite-aware contrast and non-text checks. Seven scripted mutations require a passing baseline, changed built bytes, a named failure, immediate restoration, and a passing restored test.
 
 Accessibility scans the production build at 1280 and 320 pixels through real controls, including failure states. Browser QA runs in CI when no supported local browser-control surface is available. A local unit/build pass alone is not publication evidence.
 

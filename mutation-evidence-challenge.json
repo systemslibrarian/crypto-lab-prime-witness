@@ -1,0 +1,208 @@
+{
+  "recordedAt": "2026-12-22T02:10:08.911Z",
+  "testFile": "src/challenge/fixed-bases.test.ts",
+  "sourceSha256": "3390ea20566c91773e47f630745023e4ddfcf4bd52b7fbcfe7d7d4f6afa39b5f",
+  "baselineArtifactSha256": "bcd30779a751e4910a6a9855bdeac201fac3fa37f536f70c93eaa4840d82453a",
+  "restoredArtifactSha256": "bcd30779a751e4910a6a9855bdeac201fac3fa37f536f70c93eaa4840d82453a",
+  "mutations": [
+    {
+      "name": "a number that is too large has the right size",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "b4231a7cce79123a2a32404b8b32f157712e1302786b9161df65e4ab220a84f5",
+      "failedTest": "judges every answer of the fixture as gmpy2 and OpenSSL do"
+    },
+    {
+      "name": "a number that is too small has the right size",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "e39dcb35c93fb2bb95b9599e5523fe5bfd1fc48baf93c808a0e8d5e06186d0ab",
+      "failedTest": "needs the right size, no listed witness and a random witness, each on its own"
+    },
+    {
+      "name": "the last listed base is not tested",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "b43084d33684cf2546fa4f551dab3708d94f63f7c3560c916ca23a2030533223",
+      "failedTest": "needs the right size, no listed witness and a random witness, each on its own"
+    },
+    {
+      "name": "the decision of the random bases is ignored",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "8237f76ee20102cb5450c8f2fa5ae12fd9eaa696e2f795ac141381bdddd2cd24",
+      "failedTest": "needs the right size, no listed witness and a random witness, each on its own"
+    },
+    {
+      "name": "the right size is dropped from the win",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "9b04dbafe2a4ce714b322480b505954171511e0c86c532bf75ac6725906c4e1b",
+      "failedTest": "needs the right size, no listed witness and a random witness, each on its own"
+    },
+    {
+      "name": "the listed bases are dropped from the win",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "e983117979ac472a35a33e90b7215e2331c2d502b2f7f56efec07b48682ea299",
+      "failedTest": "needs the right size, no listed witness and a random witness, each on its own"
+    },
+    {
+      "name": "the random bases are dropped from the win",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "43cc22a0e12b892cafc7e850de9bfc9402e0ef6452d7bed17e7951fc2ef51f73",
+      "failedTest": "needs the right size, no listed witness and a random witness, each on its own"
+    },
+    {
+      "name": "numbers below the bases are tested anyway",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "3242790b46745cf7cae9987147e003e5ee4850d586fb7d6128c7c054f92a21b0",
+      "failedTest": "handles tiny, even and very large numbers without a win or an error"
+    },
+    {
+      "name": "one random base instead of forty",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "5cf66645d0345b5055b2eb9c5201f3b2f532ed947f85ccbaff94610529fc2484",
+      "failedTest": "checks every answer with fresh random bases"
+    },
+    {
+      "name": "the random bases are always the same",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "19551c688f898c1cf31a97236bb6c60dc31f4a2e31a6bd8667e6c5609a3bf500",
+      "failedTest": "checks every answer with fresh random bases"
+    },
+    {
+      "name": "fewer random bases than the page says",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "1b769be526993702941759aa03c35d5f2cb30be6633d06f34569ba3b3a52bb3c",
+      "failedTest": "pins the numbers of the game and what info() discloses"
+    },
+    {
+      "name": "every game lists the same bases",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "e598f85b464909947bc1e4e5ba20631706829714acf0537c30139db6a53c1bf3",
+      "failedTest": "draws new bases and a new size for every game"
+    },
+    {
+      "name": "one base can be listed twice",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "53a9737c96329e6acccf370e3562864643f0555d451b43a08efa701ca4456f43",
+      "failedTest": "draws new bases and a new size for every game"
+    },
+    {
+      "name": "the largest base is never listed",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "26ae9a91a2c0b384db3b132df8f146fc0e51f448c6a1c79bd719ea0a17b4c844",
+      "failedTest": "draws new bases and a new size for every game"
+    },
+    {
+      "name": "every game has the same size",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "e3a7b89d7b3c2da45854f72dcc1dcdfc5ac60f56b1d84d5cde361761c5e85aec",
+      "failedTest": "draws new bases and a new size for every game"
+    },
+    {
+      "name": "the largest size is never drawn",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "702d6d47814bf49b5fbe06e8efec1a443503a97db47e0a350ffa7851a55081f5",
+      "failedTest": "draws new bases and a new size for every game"
+    },
+    {
+      "name": "a real game does not draw a new test",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "f59874699feb5ed15c44e10b994261da35d1ef0df2833107510c3c5dcd3c585d",
+      "failedTest": "draws new bases and a new size for every game"
+    },
+    {
+      "name": "sizes that published numbers have",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "bb3cdfd66863bd53da7d192e49e486f92b346768e601171ccf6cd34cce256efb",
+      "failedTest": "pins the numbers of the game and what info() discloses"
+    },
+    {
+      "name": "two listed bases instead of three",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "ad7c78eb8528b06a1f144afe66352790957a26a104cd551284e60733f3329ba2",
+      "failedTest": "pins the numbers of the game and what info() discloses"
+    },
+    {
+      "name": "info() withholds one base",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "e256a9d28e7026d9d3d4fbaf87a2fa4fedcf9902bc0882c5c4e070938d61b801",
+      "failedTest": "pins the numbers of the game and what info() discloses"
+    },
+    {
+      "name": "info() states a wrong size",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "020b6355a6e7f12e6b968c500a48c1a60d770bbd3d6a824c1a5a6b894cce30ab",
+      "failedTest": "pins the numbers of the game and what info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "38ba6ffd3cb90ca2dd56e65046f21f6fd00d71249796419d67a62a3b69cebbff",
+      "failedTest": "pins the numbers of the game and what info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "7cd5fe251894dd27946d87dd5193d10534366a7cd5ad531459beb4ebb0ed962c",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "text is quietly turned into a number",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "135d8cd554b2ddc282e3fb8381e8f0cfc613e4f8b8c3cf9702b621bf8756e0dc",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "an empty answer is accepted",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "48a05d58505a0b740f76152791f03c9091685c99c7891b5a10d501811aacc873",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "an answer of any length is accepted",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "43eda0a20722d378f21cb315b23d12bf441cba2f14b15bbb5481eb1c6c786ae8",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "the bytes are read from the wrong end",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "18b45b7fea84d5d3299bc620cacbf205876b9dfa87f8b8c7d7abb2c154127c54",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "f96c82b730b2ade3d1990c4855f35216f76475e267066f12f4ced79b2c51a5ca",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "the wrong base is named as the witness",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "ce0058042854e160e24f7a7f0af50797391368da041d3fbbc5f84befd541622a",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a listed base is named as the random witness",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "067b179207e9cd1fde43f067cd22960cb8330123cac25b79bcee134ece0ba75a",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the reason for a loss names a wrong size",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "9278856ad239e2db09842cceef8cb3be377261d8d50d5965e0bcb758f233b4da",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the result does not show the listed witness",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "ac241900fdb8fa7cb61a391f958908832065636e59c5163ebd11703c0be39305",
+      "failedTest": "records the answer and both decisions with the result"
+    },
+    {
+      "name": "the result does not show the random witness",
+      "file": "src/challenge/fixed-bases.ts",
+      "artifactSha256": "96d50edb9f5695df7daf886147901c42104b61396e71656d40c43859f963b473",
+      "failedTest": "records the answer and both decisions with the result"
+    }
+  ],
+  "allKilled": true
+}
