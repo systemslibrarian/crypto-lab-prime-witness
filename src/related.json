@@ -1,0 +1,22 @@
+[
+  {
+    "id": "factor-forge",
+    "title": "Factor Forge"
+  },
+  {
+    "id": "residue-gate",
+    "title": "Residue Gate"
+  },
+  {
+    "id": "rsa-educational",
+    "title": "Educational RSA"
+  },
+  {
+    "id": "accumulator",
+    "title": "Accumulator"
+  },
+  {
+    "id": "vdf",
+    "title": "VDF"
+  }
+]

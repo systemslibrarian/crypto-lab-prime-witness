@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-21T14:14:48.576808+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged. Research and attack papers added 2026-12-23 were checked against OpenAlex (title, year, authors and abstract) and, where the paper is in it, their Master Catalog rows.",
   "records": [
     {
       "doi": "10.1016/0022-314x(80)90084-0",
@@ -59,6 +59,85 @@
       "catalogId": "CL11487",
       "catalogRowAtCheck": 35053,
       "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, 2023."
+    },
+    {
+      "doi": "10.1090/mcom/3134",
+      "title": "Strong pseudoprimes to twelve prime bases",
+      "authors": [
+        "Jonathan Sorenson",
+        "Jonathan Webster"
+      ],
+      "year": 2017,
+      "venue": "Mathematics of Computation 86(304)",
+      "pages": "985-1003",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1090/mcom/3134",
+      "citation": "Jonathan Sorenson, Jonathan Webster. Strong pseudoprimes to twelve prime bases. Mathematics of Computation 86(304):985–1003, 2017.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Not in the Master Catalog. OpenAlex gives the title, both authors, volume 86, issue 304 and pages 985-1003, with publication year 2016, the year of its online publication; the citation gives 2017, the year of volume 86, as the lab's own source list does. The note follows the OpenAlex abstract (psi_12 and psi_13, the smallest strong pseudoprimes to the first 12 and 13 prime bases)."
+    },
+    {
+      "doi": "10.1145/3243734.3243787",
+      "title": "Prime and Prejudice: Primality Testing Under Adversarial Conditions",
+      "authors": [
+        "Martin R. Albrecht",
+        "Jake Massimo",
+        "Kenneth G. Paterson",
+        "Juraj Somorovsky"
+      ],
+      "year": 2018,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "281-298",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3243734.3243787",
+      "catalogId": "EP2018-0749",
+      "citation": "Martin R. Albrecht, Jake Massimo, Kenneth G. Paterson, Juraj Somorovsky. Prime and Prejudice: Primality Testing Under Adversarial Conditions. ACM Conference on Computer and Communications Security (CCS), pp. 281–298, 2018.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title, year (2018) and first author (Albrecht) matched the Master Catalog row, which is the IACR ePrint 2018/749 record without a DOI; the DOI here is the published CCS 2018 version that OpenAlex knows. The note follows the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1145/3372297.3417264",
+      "title": "A Performant, Misuse-Resistant API for Primality Testing",
+      "authors": [
+        "Jake Massimo",
+        "Kenneth G. Paterson"
+      ],
+      "year": 2020,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "195-210",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3417264",
+      "catalogId": "EP2020-0065",
+      "citation": "Jake Massimo, Kenneth G. Paterson. A Performant, Misuse-Resistant API for Primality Testing. ACM Conference on Computer and Communications Security (CCS), pp. 195–210, 2020.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year (2020) and first author (Massimo) matched the Master Catalog row and OpenAlex. The note follows the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1090/s0025-5718-1993-1189518-9",
+      "title": "Average Case Error Estimates for the Strong Probable Prime Test",
+      "authors": [
+        "Ivan Damgård",
+        "Peter Landrock",
+        "Carl Pomerance"
+      ],
+      "year": 1993,
+      "venue": "Mathematics of Computation 61(203)",
+      "pages": "177-194",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1090/s0025-5718-1993-1189518-9",
+      "citation": "Ivan Damgård, Peter Landrock, Carl Pomerance. Average Case Error Estimates for the Strong Probable Prime Test. Mathematics of Computation 61(203):177–194, 1993.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Not in the Master Catalog. OpenAlex gives the title, 1993, the three authors, volume 61, issue 203 and pages 177-194. The note follows the OpenAlex abstract, including its example bound p_{300,5} <= 2^-60."
+    },
+    {
+      "doi": "10.1137/0204018",
+      "title": "Every Prime Has a Succinct Certificate",
+      "authors": [
+        "Vaughan R. Pratt"
+      ],
+      "year": 1975,
+      "venue": "SIAM Journal on Computing 4(3)",
+      "pages": "214-220",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/0204018",
+      "citation": "Vaughan R. Pratt. Every Prime Has a Succinct Certificate. SIAM Journal on Computing 4(3):214–220, 1975.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Not in the Master Catalog. OpenAlex gives the title, 1975, the author, volume 4, issue 3 and pages 214-220. The note follows the OpenAlex abstract (the proof system and its bound of ceil(4 log2 p) lines)."
     }
   ]
 }

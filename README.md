@@ -99,12 +99,6 @@ npm ci
 npm run dev
 ```
 
-## Related Demos
-
-[Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/), [Residue Gate](https://systemslibrarian.github.io/crypto-lab-residue-gate/), [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/), [Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/), [VDF](https://systemslibrarian.github.io/crypto-lab-vdf/).
-
-The source overlap review found generation/verifier uses of Miller–Rabin rather than this teaching experiment. Reviewed sibling commits match those pinned in the brief; the 12-base / 13-base-bound discrepancy in VDF's comment is not copied here or described as an exploit.
-
 ## Build & Verify
 
 ```sh
@@ -150,9 +144,30 @@ The Crypto Lab catalog integration records this lab’s concept, level, source e
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Primality-test reference.** Michael O Rabin. Probabilistic algorithm for testing primality. Journal of Number Theory, 1980, pp. 128-138. [doi:10.1016/0022-314x(80)90084-0](https://doi.org/10.1016/0022-314x(80)90084-0). Rabin’s original journal paper on probabilistic primality testing.
+- **Smallest composites that pass twelve and thirteen prime bases.** Jonathan Sorenson, Jonathan Webster. Strong pseudoprimes to twelve prime bases. Mathematics of Computation 86(304):985–1003, 2017. [doi:10.1090/mcom/3134](https://doi.org/10.1090/mcom/3134). Finds ψ12 and ψ13, the smallest strong pseudoprimes to the first twelve and the first thirteen prime bases: two of the published composites in Defeat fixed bases, and the strict bound below which that exhibit calls the thirteen-base list deterministic.
+- **Composites built to pass library primality tests.** Martin R. Albrecht, Jake Massimo, Kenneth G. Paterson, Juraj Somorovsky. Prime and Prejudice: Primality Testing Under Adversarial Conditions. ACM Conference on Computer and Communications Security (CCS), pp. 281–298, 2018. [doi:10.1145/3243734.3243787](https://doi.org/10.1145/3243734.3243787). Constructs composites that widely used libraries declare prime, 2048-bit ones that OpenSSL's default test accepts with probability 1/16 and others that some libraries always accept, and turns them into malicious Diffie–Hellman parameters: the adversarial setting of Defeat fixed bases and the Challenge, where the number is chosen by someone who knows the test.
+- **A primality test that is safe for every input.** Jake Massimo, Kenneth G. Paterson. A Performant, Misuse-Resistant API for Primality Testing. ACM Conference on Computer and Communications Security (CCS), pp. 195–210, 2020. [doi:10.1145/3372297.3417264](https://doi.org/10.1145/3372297.3417264). A test whose only input is the number and whose answer is correct with probability at least 1 − 2^-128 for every input, which the OpenSSL developers adopted for OpenSSL 3.0: one way to close the gap between random candidates and chosen composites that Defeat fixed bases and the Challenge exploit.
+- **Error of random probable-prime generation.** Ivan Damgård, Peter Landrock, Carl Pomerance. Average Case Error Estimates for the Strong Probable Prime Test. Mathematics of Computation 61(203):177–194, 1993. [doi:10.1090/s0025-5718-1993-1189518-9](https://doi.org/10.1090/s0025-5718-1993-1189518-9). Bounds the probability that drawing random k-bit odd candidates and running t Miller–Rabin rounds with random bases returns a composite, for example at most 2^-60 for 300 bits and five rounds: the random-candidate error that 1024-bit generation keeps apart from the worst-case bound for a chosen composite.
 - **Prime-generation guidance.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). The signature standard already cited by the lab for its prime-generation discussion.
+- **Original primality certificate.** Vaughan R. Pratt. Every Prime Has a Succinct Certificate. SIAM Journal on Computing 4(3):214–220, 1975. [doi:10.1137/0204018](https://doi.org/10.1137/0204018). Shows that every prime p has a proof of about 4 log₂ p lines, built from the prime factors q of p − 1 and a base x of order p − 1 modulo p: the Lucas–Pratt certificate that Prove a small prime generates and checks.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/)
+- [Residue Gate](https://systemslibrarian.github.io/crypto-lab-residue-gate/)
+- [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/)
+- [Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/)
+- [VDF](https://systemslibrarian.github.io/crypto-lab-vdf/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The source overlap review found generation/verifier uses of Miller–Rabin rather than this teaching experiment. Reviewed sibling commits match those pinned in the brief; the 12-base / 13-base-bound discrepancy in VDF's comment is not copied here or described as an exploit.
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

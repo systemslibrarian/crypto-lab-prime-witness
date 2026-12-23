@@ -8,11 +8,48 @@
     "note": "Rabin’s original journal paper on probabilistic primality testing."
   },
   {
+    "doi": "10.1090/mcom/3134",
+    "citation": "Jonathan Sorenson, Jonathan Webster. Strong pseudoprimes to twelve prime bases. Mathematics of Computation 86(304):985–1003, 2017.",
+    "checkedUtc": "2026-12-23",
+    "label": "Smallest composites that pass twelve and thirteen prime bases",
+    "note": "Finds ψ12 and ψ13, the smallest strong pseudoprimes to the first twelve and the first thirteen prime bases: two of the published composites in Defeat fixed bases, and the strict bound below which that exhibit calls the thirteen-base list deterministic."
+  },
+  {
+    "doi": "10.1145/3243734.3243787",
+    "citation": "Martin R. Albrecht, Jake Massimo, Kenneth G. Paterson, Juraj Somorovsky. Prime and Prejudice: Primality Testing Under Adversarial Conditions. ACM Conference on Computer and Communications Security (CCS), pp. 281–298, 2018.",
+    "catalogId": "EP2018-0749",
+    "checkedUtc": "2026-12-23",
+    "label": "Composites built to pass library primality tests",
+    "note": "Constructs composites that widely used libraries declare prime, 2048-bit ones that OpenSSL's default test accepts with probability 1/16 and others that some libraries always accept, and turns them into malicious Diffie–Hellman parameters: the adversarial setting of Defeat fixed bases and the Challenge, where the number is chosen by someone who knows the test."
+  },
+  {
+    "doi": "10.1145/3372297.3417264",
+    "citation": "Jake Massimo, Kenneth G. Paterson. A Performant, Misuse-Resistant API for Primality Testing. ACM Conference on Computer and Communications Security (CCS), pp. 195–210, 2020.",
+    "catalogId": "EP2020-0065",
+    "checkedUtc": "2026-12-23",
+    "label": "A primality test that is safe for every input",
+    "note": "A test whose only input is the number and whose answer is correct with probability at least 1 − 2^-128 for every input, which the OpenSSL developers adopted for OpenSSL 3.0: one way to close the gap between random candidates and chosen composites that Defeat fixed bases and the Challenge exploit."
+  },
+  {
+    "doi": "10.1090/s0025-5718-1993-1189518-9",
+    "citation": "Ivan Damgård, Peter Landrock, Carl Pomerance. Average Case Error Estimates for the Strong Probable Prime Test. Mathematics of Computation 61(203):177–194, 1993.",
+    "checkedUtc": "2026-12-23",
+    "label": "Error of random probable-prime generation",
+    "note": "Bounds the probability that drawing random k-bit odd candidates and running t Miller–Rabin rounds with random bases returns a composite, for example at most 2^-60 for 300 bits and five rounds: the random-candidate error that 1024-bit generation keeps apart from the worst-case bound for a chosen composite."
+  },
+  {
     "doi": "10.6028/NIST.FIPS.186-5",
     "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, 2023.",
     "catalogId": "CL11487",
     "checkedUtc": "2026-12-21",
     "label": "Prime-generation guidance",
     "note": "The signature standard already cited by the lab for its prime-generation discussion."
+  },
+  {
+    "doi": "10.1137/0204018",
+    "citation": "Vaughan R. Pratt. Every Prime Has a Succinct Certificate. SIAM Journal on Computing 4(3):214–220, 1975.",
+    "checkedUtc": "2026-12-23",
+    "label": "Original primality certificate",
+    "note": "Shows that every prime p has a proof of about 4 log₂ p lines, built from the prime factors q of p − 1 and a base x of order p − 1 modulo p: the Lucas–Pratt certificate that Prove a small prime generates and checks."
   }
 ]
