@@ -115,4 +115,4 @@ function searchPanel(panel:HTMLElement):void{
 }
 mount('Prime Witness','Fermat · Miller–Rabin · Carmichael numbers','Watch a composite betray itself, count the bases that hide it, and generate probable primes from fresh random candidates.','Cryptographic keys depend on prime numbers. A test that reports “no witness” can still be wrong—and the way you choose its bases determines what that result means.',[
  {id:'chain',label:'Witness stepper',render:chainPanel},{id:'liars',label:'Count the liars',render:liarsPanel},{id:'fixed',label:'Defeat fixed bases',render:fixedPanel},{id:'density',label:'Prime density',render:p=>generationPanel(p)},{id:'search',label:'Liar census',render:searchPanel},{id:'fips',label:'1024-bit generation',render:p=>generationPanel(p,true)},{id:'certificate',label:'Prove a small prime',render:certificatePanel}
-],[['Factor Forge','factor-forge'],['Residue Gate','residue-gate'],['Educational RSA','rsa-educational'],['Accumulator','accumulator'],['VDF','vdf']],mountPrimeWitnessChallenge);
+],mountPrimeWitnessChallenge);

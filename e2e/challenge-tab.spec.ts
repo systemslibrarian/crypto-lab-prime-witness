@@ -5,7 +5,9 @@ import { expect, test } from '@playwright/test';
 test('the Challenge is the last tab and is reached with the keyboard', async ({ page }) => {
   await page.goto('.');
   const [first, last] = [page.getByRole('tab').first(), page.getByRole('tab').last()];
-  await expect(last).toHaveText('Challenge');
+  // The tabs are the exhibit strip: the number 08 is shown but aria-hidden, so the tab is named by its title alone.
+  await expect(last).toHaveText('08 Challenge');
+  await expect(last).toHaveAccessibleName('Challenge');
   await expect(page.locator('#panel-challenge')).toBeHidden();
 
   await first.focus();
